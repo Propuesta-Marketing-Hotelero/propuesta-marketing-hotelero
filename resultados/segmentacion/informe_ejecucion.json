@@ -1,0 +1,47 @@
+{
+  "archivo_entrada": "base_datos_marketing_hotelero_30000_actualizada.csv",
+  "fecha_corte": "2026-09-30",
+  "filas_originales": 30000,
+  "duplicados_exactos_eliminados": 0,
+  "reservas_conocidas_al_corte": 30000,
+  "reservas_posteriores_excluidas": 0,
+  "estancias_completadas_al_corte": 26004,
+  "marcadas_completadas_con_salida_posterior": 69,
+  "clientes_totales": 6151,
+  "clientes_con_cluster": 5906,
+  "clientes_sin_estancia_completada": 245,
+  "k_mejor_silueta": 2,
+  "k_elegido": 2,
+  "silueta_elegida": 0.14175104871802321,
+  "clientes_evaluacion_silueta": 2000,
+  "valores_numericos_imputados": 0,
+  "variables_numericas": [
+    "num_reservas",
+    "gasto_medio_estancia",
+    "noches_media",
+    "tamano_grupo_medio",
+    "proporcion_digital",
+    "servicio_spa",
+    "servicio_restaurante",
+    "servicio_excursiones",
+    "servicio_aparcamiento",
+    "servicio_infantil",
+    "servicio_gimnasio"
+  ],
+  "variables_categoricas": [
+    "nacionalidad",
+    "nivel_fidelizacion_corte"
+  ],
+  "transformacion_log1p": [
+    "num_reservas",
+    "gasto_medio_estancia"
+  ],
+  "semilla": 42,
+  "n_init": 20,
+  "versiones": {
+    "pandas": "2.3.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  },
+  "nota": "Segmentación descriptiva al corte, sobre datos sintéticos. Los IDs de cluster no son categorías comerciales ni etiquetas históricas."
+}
