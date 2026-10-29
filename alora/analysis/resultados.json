@@ -1,0 +1,622 @@
+{
+  "audit": {
+    "filas": 30000,
+    "clientes": 6151,
+    "variables": 58,
+    "duplicados": 0,
+    "ids_duplicados": 0,
+    "fechas_invalidas": 0,
+    "noches_incoherentes": 0,
+    "antelacion_incoherente": 0,
+    "importes_incoherentes": 0,
+    "historial_hotel_supera_cadena": 0,
+    "nivel_incoherente": 0,
+    "repetidor_incoherente": 0,
+    "reserva_previa_incoherente": 0,
+    "ausentes": {
+      "dias_antes_cancelacion": 26386,
+      "valoracion": 7486,
+      "nps": 7486
+    },
+    "inicio": "2021-01-01",
+    "fin": "2026-09-30",
+    "sha256": "9492df627a752c686a0f724044f6b00504d0b07e1ef3f2f7aed92184aec5b5be"
+  },
+  "clustering": {
+    "k": 2,
+    "scores": [
+      {
+        "k": 2,
+        "silhouette": 0.2107
+      },
+      {
+        "k": 3,
+        "silhouette": 0.1441
+      },
+      {
+        "k": 4,
+        "silhouette": 0.1208
+      },
+      {
+        "k": 5,
+        "silhouette": 0.123
+      },
+      {
+        "k": 6,
+        "silhouette": 0.0977
+      }
+    ],
+    "silhouette": 0.2107,
+    "features": [
+      "frecuencia",
+      "gasto_medio",
+      "recencia",
+      "noches",
+      "grupo",
+      "ninos",
+      "digital",
+      "servicio_spa",
+      "servicio_restaurante",
+      "servicio_excursiones",
+      "servicio_aparcamiento",
+      "servicio_infantil",
+      "servicio_gimnasio"
+    ],
+    "clients": 5909,
+    "excluded": 242,
+    "pca_variance": 0.3813351033534583,
+    "cutoff": "2026-10-11"
+  },
+  "segments": [
+    {
+      "id": 0,
+      "name": "Viajes con niños",
+      "count": 1768,
+      "share": 0.2992046031477407,
+      "frequency": 4.371606334841629,
+      "spend": 2539.784335225099,
+      "nights": 6.548247760141853,
+      "recency": 524.9745475113123,
+      "children": 1.506388924575752,
+      "characteristics": [
+        "Viajes con niños",
+        "Perfil familiar",
+        "Estancias de alto importe"
+      ],
+      "services": {
+        "Spa": 0.27730886039314245,
+        "Restaurante": 0.43393820836708175,
+        "Excursiones": 0.313638606636174,
+        "Aparcamiento": 0.23762221754570143,
+        "Actividades infantiles": 0.7057142781130024,
+        "Gimnasio": 0.23643423154802495
+      }
+    },
+    {
+      "id": 1,
+      "name": "Bienestar",
+      "count": 4141,
+      "share": 0.7007953968522592,
+      "frequency": 4.429847862835064,
+      "spend": 1190.5534509048653,
+      "nights": 4.225248642687345,
+      "recency": 538.3037913547453,
+      "children": 0.04146331774748205,
+      "characteristics": [
+        "Bienestar",
+        "Experiencias y excursiones",
+        "Movilidad"
+      ],
+      "services": {
+        "Spa": 0.3664991813367603,
+        "Restaurante": 0.4527439155919307,
+        "Excursiones": 0.3806709622987751,
+        "Aparcamiento": 0.2743903220997688,
+        "Actividades infantiles": 0.11071386600399596,
+        "Gimnasio": 0.2661704404051985
+      }
+    }
+  ],
+  "forecasts": {
+    "Todos": {
+      "alpha": 10.0,
+      "cv_mae": 27.285012423336994,
+      "selected": "Ridge",
+      "train_end": "2025-09",
+      "test_start": "2025-10",
+      "test_end": "2026-09",
+      "mae": 30.43918376652145,
+      "rmse": 45.743374979308996,
+      "baseline_mae": 34.5,
+      "baseline_rmse": 43.36665385600631,
+      "test": [
+        {
+          "month": "2025-10",
+          "actual": 421,
+          "ridge": 406.63,
+          "baseline": 369
+        },
+        {
+          "month": "2025-11",
+          "actual": 411,
+          "ridge": 442.16,
+          "baseline": 439
+        },
+        {
+          "month": "2025-12",
+          "actual": 471,
+          "ridge": 459.4,
+          "baseline": 479
+        },
+        {
+          "month": "2026-01",
+          "actual": 485,
+          "ridge": 426.15,
+          "baseline": 426
+        },
+        {
+          "month": "2026-02",
+          "actual": 402,
+          "ridge": 406.44,
+          "baseline": 399
+        },
+        {
+          "month": "2026-03",
+          "actual": 437,
+          "ridge": 426.98,
+          "baseline": 446
+        },
+        {
+          "month": "2026-04",
+          "actual": 411,
+          "ridge": 400.37,
+          "baseline": 399
+        },
+        {
+          "month": "2026-05",
+          "actual": 403,
+          "ridge": 379.72,
+          "baseline": 358
+        },
+        {
+          "month": "2026-06",
+          "actual": 387,
+          "ridge": 391.58,
+          "baseline": 374
+        },
+        {
+          "month": "2026-07",
+          "actual": 510,
+          "ridge": 430.76,
+          "baseline": 439
+        },
+        {
+          "month": "2026-08",
+          "actual": 581,
+          "ridge": 465.87,
+          "baseline": 496
+        },
+        {
+          "month": "2026-09",
+          "actual": 404,
+          "ridge": 405.97,
+          "baseline": 375
+        }
+      ],
+      "future": [
+        {
+          "month": "2026-10",
+          "value": 447.0
+        },
+        {
+          "month": "2026-11",
+          "value": 438.95
+        },
+        {
+          "month": "2026-12",
+          "value": 467.62
+        }
+      ]
+    },
+    "Atlantic Family Hotel": {
+      "alpha": 10.0,
+      "cv_mae": 9.271608343978006,
+      "selected": "Ridge",
+      "train_end": "2025-09",
+      "test_start": "2025-10",
+      "test_end": "2026-09",
+      "mae": 12.946182819009353,
+      "rmse": 17.31475109818434,
+      "baseline_mae": 16.5,
+      "baseline_rmse": 20.83666640004266,
+      "test": [
+        {
+          "month": "2025-10",
+          "actual": 89,
+          "ridge": 95.38,
+          "baseline": 87
+        },
+        {
+          "month": "2025-11",
+          "actual": 90,
+          "ridge": 99.41,
+          "baseline": 99
+        },
+        {
+          "month": "2025-12",
+          "actual": 102,
+          "ridge": 105.17,
+          "baseline": 120
+        },
+        {
+          "month": "2026-01",
+          "actual": 109,
+          "ridge": 96.09,
+          "baseline": 95
+        },
+        {
+          "month": "2026-02",
+          "actual": 74,
+          "ridge": 94.26,
+          "baseline": 95
+        },
+        {
+          "month": "2026-03",
+          "actual": 93,
+          "ridge": 93.48,
+          "baseline": 98
+        },
+        {
+          "month": "2026-04",
+          "actual": 81,
+          "ridge": 90.89,
+          "baseline": 93
+        },
+        {
+          "month": "2026-05",
+          "actual": 90,
+          "ridge": 83.46,
+          "baseline": 69
+        },
+        {
+          "month": "2026-06",
+          "actual": 87,
+          "ridge": 88.03,
+          "baseline": 81
+        },
+        {
+          "month": "2026-07",
+          "actual": 121,
+          "ridge": 90.35,
+          "baseline": 83
+        },
+        {
+          "month": "2026-08",
+          "actual": 134,
+          "ridge": 94.28,
+          "baseline": 89
+        },
+        {
+          "month": "2026-09",
+          "actual": 81,
+          "ridge": 95.93,
+          "baseline": 88
+        }
+      ],
+      "future": [
+        {
+          "month": "2026-10",
+          "value": 99.78
+        },
+        {
+          "month": "2026-11",
+          "value": 99.45
+        },
+        {
+          "month": "2026-12",
+          "value": 100.91
+        }
+      ]
+    },
+    "Boutique Marina": {
+      "alpha": 1.0,
+      "cv_mae": 8.340081103362836,
+      "selected": "Referencia estacional",
+      "train_end": "2025-09",
+      "test_start": "2025-10",
+      "test_end": "2026-09",
+      "mae": 13.009943398721624,
+      "rmse": 17.277944011562777,
+      "baseline_mae": 12.75,
+      "baseline_rmse": 16.72572868367773,
+      "test": [
+        {
+          "month": "2025-10",
+          "actual": 83,
+          "ridge": 86.66,
+          "baseline": 85
+        },
+        {
+          "month": "2025-11",
+          "actual": 73,
+          "ridge": 83.7,
+          "baseline": 80
+        },
+        {
+          "month": "2025-12",
+          "actual": 106,
+          "ridge": 91.03,
+          "baseline": 93
+        },
+        {
+          "month": "2026-01",
+          "actual": 107,
+          "ridge": 81.11,
+          "baseline": 78
+        },
+        {
+          "month": "2026-02",
+          "actual": 90,
+          "ridge": 81.81,
+          "baseline": 81
+        },
+        {
+          "month": "2026-03",
+          "actual": 67,
+          "ridge": 82.59,
+          "baseline": 84
+        },
+        {
+          "month": "2026-04",
+          "actual": 73,
+          "ridge": 77.1,
+          "baseline": 76
+        },
+        {
+          "month": "2026-05",
+          "actual": 86,
+          "ridge": 77.52,
+          "baseline": 77
+        },
+        {
+          "month": "2026-06",
+          "actual": 79,
+          "ridge": 73.66,
+          "baseline": 70
+        },
+        {
+          "month": "2026-07",
+          "actual": 100,
+          "ridge": 90.67,
+          "baseline": 97
+        },
+        {
+          "month": "2026-08",
+          "actual": 136,
+          "ridge": 91.04,
+          "baseline": 96
+        },
+        {
+          "month": "2026-09",
+          "actual": 80,
+          "ridge": 75.09,
+          "baseline": 68
+        }
+      ],
+      "future": [
+        {
+          "month": "2026-10",
+          "value": 83.0
+        },
+        {
+          "month": "2026-11",
+          "value": 73.0
+        },
+        {
+          "month": "2026-12",
+          "value": 106.0
+        }
+      ]
+    },
+    "Costa Azul Resort": {
+      "alpha": 100.0,
+      "cv_mae": 16.847560158766196,
+      "selected": "Referencia estacional",
+      "train_end": "2025-09",
+      "test_start": "2025-10",
+      "test_end": "2026-09",
+      "mae": 16.937108849019374,
+      "rmse": 19.82719752234435,
+      "baseline_mae": 14.0,
+      "baseline_rmse": 19.51495153294861,
+      "test": [
+        {
+          "month": "2025-10",
+          "actual": 130,
+          "ridge": 126.29,
+          "baseline": 97
+        },
+        {
+          "month": "2025-11",
+          "actual": 149,
+          "ridge": 133.75,
+          "baseline": 148
+        },
+        {
+          "month": "2025-12",
+          "actual": 143,
+          "ridge": 134.19,
+          "baseline": 154
+        },
+        {
+          "month": "2026-01",
+          "actual": 152,
+          "ridge": 131.18,
+          "baseline": 138
+        },
+        {
+          "month": "2026-02",
+          "actual": 135,
+          "ridge": 129.25,
+          "baseline": 129
+        },
+        {
+          "month": "2026-03",
+          "actual": 162,
+          "ridge": 133.63,
+          "baseline": 161
+        },
+        {
+          "month": "2026-04",
+          "actual": 153,
+          "ridge": 125.88,
+          "baseline": 109
+        },
+        {
+          "month": "2026-05",
+          "actual": 125,
+          "ridge": 128.33,
+          "baseline": 123
+        },
+        {
+          "month": "2026-06",
+          "actual": 114,
+          "ridge": 128.44,
+          "baseline": 119
+        },
+        {
+          "month": "2026-07",
+          "actual": 156,
+          "ridge": 132.58,
+          "baseline": 141
+        },
+        {
+          "month": "2026-08",
+          "actual": 175,
+          "ridge": 137.59,
+          "baseline": 169
+        },
+        {
+          "month": "2026-09",
+          "actual": 145,
+          "ridge": 130.19,
+          "baseline": 115
+        }
+      ],
+      "future": [
+        {
+          "month": "2026-10",
+          "value": 130.0
+        },
+        {
+          "month": "2026-11",
+          "value": 149.0
+        },
+        {
+          "month": "2026-12",
+          "value": 143.0
+        }
+      ]
+    },
+    "Urban Center Hotel": {
+      "alpha": 1.0,
+      "cv_mae": 11.393241751539263,
+      "selected": "Ridge",
+      "train_end": "2025-09",
+      "test_start": "2025-10",
+      "test_end": "2026-09",
+      "mae": 9.210046259185189,
+      "rmse": 10.228285613241756,
+      "baseline_mae": 10.25,
+      "baseline_rmse": 11.5,
+      "test": [
+        {
+          "month": "2025-10",
+          "actual": 119,
+          "ridge": 109.19,
+          "baseline": 100
+        },
+        {
+          "month": "2025-11",
+          "actual": 99,
+          "ridge": 113.65,
+          "baseline": 112
+        },
+        {
+          "month": "2025-12",
+          "actual": 120,
+          "ridge": 111.1,
+          "baseline": 112
+        },
+        {
+          "month": "2026-01",
+          "actual": 117,
+          "ridge": 110.09,
+          "baseline": 115
+        },
+        {
+          "month": "2026-02",
+          "actual": 103,
+          "ridge": 97.09,
+          "baseline": 94
+        },
+        {
+          "month": "2026-03",
+          "actual": 115,
+          "ridge": 100.97,
+          "baseline": 103
+        },
+        {
+          "month": "2026-04",
+          "actual": 104,
+          "ridge": 110.9,
+          "baseline": 121
+        },
+        {
+          "month": "2026-05",
+          "actual": 102,
+          "ridge": 95.7,
+          "baseline": 89
+        },
+        {
+          "month": "2026-06",
+          "actual": 107,
+          "ridge": 105.9,
+          "baseline": 104
+        },
+        {
+          "month": "2026-07",
+          "actual": 133,
+          "ridge": 115.62,
+          "baseline": 118
+        },
+        {
+          "month": "2026-08",
+          "actual": 136,
+          "ridge": 129.97,
+          "baseline": 142
+        },
+        {
+          "month": "2026-09",
+          "actual": 98,
+          "ridge": 110.61,
+          "baseline": 104
+        }
+      ],
+      "future": [
+        {
+          "month": "2026-10",
+          "value": 119.68
+        },
+        {
+          "month": "2026-11",
+          "value": 107.83
+        },
+        {
+          "month": "2026-12",
+          "value": 116.39
+        }
+      ]
+    }
+  }
+}
