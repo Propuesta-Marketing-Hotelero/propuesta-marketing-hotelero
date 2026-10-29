@@ -9,9 +9,10 @@ Desde la carpeta del proyecto, con Python 3.11 o posterior:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+cd alora
 python -m pip install -r requirements.txt
-python analysis/analisis.py
-python -m http.server 8000 --directory dist
+
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 En Windows, activar con `.venv\Scripts\activate`.
