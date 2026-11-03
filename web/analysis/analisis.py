@@ -1,4 +1,4 @@
-"""Análisis reproducible del proyecto Álora. Ejecutar desde la raíz del proyecto."""
+"""Análisis reproducible del proyecto Hotel Intelligence. Ejecutar desde la raíz del proyecto."""
 from pathlib import Path
 import json, hashlib, sys
 import numpy as np

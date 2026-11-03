@@ -8,7 +8,7 @@ for col in ['fecha_reserva','fecha_llegada','fecha_salida']:
     x[col] = pd.to_datetime(x[col])
 services=['servicio_spa','servicio_restaurante','servicio_excursiones','servicio_aparcamiento','servicio_infantil','servicio_gimnasio']
 names=['Spa','Restaurante','Excursiones','Aparcamiento','Actividades infantiles','Gimnasio']
-r=json.loads((ROOT/'dist/results.json').read_text())
+r=json.loads((ROOT/'dist/results.json').read_text(encoding='utf-8'))
 segments={c['id']:c['segment'] for c in r['clients']}
 asof=pd.Timestamp('2026-10-29')
 customers={}
@@ -36,5 +36,5 @@ for cid,g in x.groupby('id_cliente'):
             recovery.append({'client':cid,'reservation':cancellation['id'],'hotel':cancellation['hotel'],'cancelled_at':cancellation['cancelled_at'],'arrival':cancellation['arrival'],'amount':cancellation['amount'],'days':int((asof-pd.Timestamp(cancellation['cancelled_at'])).days),'segment':segments.get(cid),'trip':cancellation['trip'],'children':cancellation['children']})
 recovery.sort(key=lambda x:x['cancelled_at'],reverse=True)
 result={'asof':str(asof.date()),'customers':customers,'recovery':recovery,'recovery_audit':{'cancelled_reservations':int(x.estado_reserva.eq('Cancelada').sum()),'customers_with_cancellations':int(x.loc[x.estado_reserva.eq('Cancelada'),'id_cliente'].nunique()),'returned_excluded':returned,'eligible':len(recovery)},'note':'Fecha de cancelación estimada: fecha de llegada menos días de antelación de la cancelación. No consta consentimiento de marketing: solo simulación académica.'}
-(ROOT/'dist/history.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'),allow_nan=False))
+(ROOT/'dist/history.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'),allow_nan=False),encoding='utf-8')
 print(json.dumps(result['recovery_audit']))
