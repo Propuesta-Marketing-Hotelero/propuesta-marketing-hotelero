@@ -41,13 +41,29 @@ Ingresos: suma de importe_total en reservas Completadas. No incluye Cancelada ni
 
 ## Segmentación
 
-Se agregan estancias completadas por cliente, sin nombres ni correos. 5.909 clientes elegibles y 242 excluidos sin estancias completadas. Frecuencia, gasto medio, recencia, noches, grupo, niños, canal digital y seis tasas de servicios: 13 variables. Log1p para frecuencia/gasto/recencia, StandardScaler, K-means con random_state=42 y n_init=10. k entre 2 y 6, seleccionado por silhouette en muestra reproducible de 1.500. No se escala ni entrena sobre PCA: PCA solo muestra dos componentes, con 650 puntos reproducibles para legibilidad. Recencia: referencia 2026-10-11, un día tras la última salida. Se trata de análisis retrospectivo de todos los datos, no de asignación predictiva al reservar.
+Se agregan estancias completadas por cliente, sin usar nombres ni correos como variables de clustering. 5.909 clientes elegibles y 242 excluidos sin estancias completadas. Frecuencia, gasto medio, recencia, noches, grupo, niños, canal digital y seis tasas de servicios: 13 variables. Log1p para frecuencia/gasto/recencia, StandardScaler, K-means con random_state=42 y n_init=10. k entre 2 y 6, seleccionado por silhouette en muestra reproducible de 1.500. No se escala ni entrena sobre PCA: PCA solo muestra dos componentes, con 650 puntos reproducibles para legibilidad. Recencia: referencia 2026-10-11, un día tras la última salida. Se trata de análisis retrospectivo de todos los datos, no de asignación predictiva al reservar.
 Los nombres de los grupos se basan en las características medias relativamente destacadas: no son categorías puras. Silhouette de aproximadamente 0,21: separación limitada.
 Las afinidades de servicios se promedian por cliente: cada persona pesa igual, independientemente de su número de estancias.
 
-## Recomendaciones
+## Recomendaciones: perfiles editables y huéspedes por nombre
 
-La web usa afinidad de servicios del grupo, preferencia explícita y reglas: +0,6 por interés, +0,5 a actividades infantiles cuando hay niños, +0,15 a aparcamiento en negocios. Esos bonos son heurísticos, no probabilidades. Se excluyen servicios de la última reserva y actividades infantiles si no hay niños. No se envían campañas. La última reserva no necesariamente está activa: las sugerencias sirven para simular una próxima propuesta. No se incluye evaluación de conversión porque no hay campañas controladas.
+La vista conserva los ejemplos En familia, En pareja, Por trabajo y Sin estancias. El modo Diseñar perfil permite mover sliders de edad, estancias previas y niños, además de seleccionar tipo de viaje, hotel, interés y aparcamiento. Esos valores no se guardan en las fichas. La fidelidad se deriva de estancias: Nuevo (0), Silver (1–2), Gold (3–5), Platinum (6 o más).
+
+El modo Usar un huésped permite elegir una ficha por nombre, edad, hotel y país. Al cambiar sus características de perfil, la propuesta pasa a simulación y deja de atribuirle consumos históricos. Preferencias para la nueva estancia y servicios incluidos pueden ajustarse sin cambiar su ficha.
+
+El ranking real combina frecuencia individual de uso (0,45), afinidad por tipo de viaje (0,35) y afinidad por cruce edad/viaje (0,20). En simulación se sustituye la frecuencia individual por uso del grupo de fidelidad; no se inventan compras de ese perfil. El cruce de edad requiere al menos 30 clientes. Si no los hay, se usa la afinidad por tipo de viaje. Los bonos de interés, niños y aparcamiento son reglas de diseño, no probabilidades aprendidas.
+
+Se excluyen servicios incluidos, actividades infantiles sin niños y aparcamiento sin necesidad indicada. Solo las estancias completadas cuentan como consumo. Las cancelaciones pueden aportar interés declarado, pero no son consumo realizado. Los mensajes son borradores descargables y no se envían.
+
+`analysis/recomendaciones.py` genera `recommendations.json` e `identities.json`. Este último conserva los nombres de la base sintética, repetidos en diferentes clientes; se añaden edad, hotel, país y, cuando hace falta, un ordinal de ficha para distinguirlos. Las claves de cliente siguen existiendo internamente, pero no aparecen como nombres de personas.
+
+Para actualizar estos datos desde `web`:
+
+```bash
+python analysis/recomendaciones.py
+```
+
+No es necesario ejecutar análisis ni instalar dependencias para consultar los resultados incluidos mediante el servidor HTTP.
 
 ## Predicción
 
@@ -64,8 +80,8 @@ Los patrones de una base sintética dependen de cómo se generó. Los modelos no
 
 - `index.html`: portada comercial.
 - `servicios.html`: oferta conceptual, entregables y formulario que descarga una solicitud en TXT; no envía ni almacena datos.
-- `dashboard.html`: indicadores, segmentación, recomendación, demanda y previsión Holt-Winters. Acepta `?tab=recomendaciones&client=C00003` o `?tab=prevision`.
-- `clientes.html`: historial completo, gasto de estancias, nivel actual y exportación; acepta `?cliente=C00003`.
+- `dashboard.html`: indicadores, segmentación, recomendación, demanda y previsión Holt-Winters. Acepta `?tab=recomendaciones` o `?tab=prevision`.
+- `clientes.html`: historial completo, gasto de estancias, nivel actual y exportación; acepta un parámetro de nombre para abrir una ficha concreta.
 - `campanas.html`: audiencia por grupo/hotel/servicio, presupuesto y economía de una campaña hipotética.
 - `recuperacion.html`: candidatos sin regreso posterior a la última cancelación estimada, filtros y borrador descargable.
 - `presentacion.html`: ocho pasos con notas de exposición, navegación por teclado y enlaces a herramientas. Acepta `?paso=1` y recuerda el paso durante la sesión del navegador.
@@ -101,3 +117,57 @@ Audiencia: clientes con al menos una estancia completada del grupo seleccionado,
 - Conversión de equilibrio = coste efectivo / (contactos × precio × margen), cuando ese denominador es positivo.
 
 No incluye impuestos ni otros costes fijos. Precio, margen, conversión y coste son supuestos editables, sin validación comercial. El formulario de servicios procesa los campos localmente en el navegador y descarga un TXT. No hay servicio de recepción, envío de correo ni base de leads.
+
+
+## Segmentación independiente
+
+Ejecutar desde `web`:
+
+```bash
+python analysis/segmentacion.py
+```
+
+Este comando actualiza solo la segmentación y sus asignaciones en `results.json`, `history.json`, los CSV y los resúmenes de evaluación. No ejecuta ni modifica Holt-Winters ni `prevision.json`. Para regenerar todos los indicadores y el análisis general, `python analysis/analisis.py` utiliza el mismo módulo de segmentación.
+
+Se genera una fila por cliente con estancias completadas. Se conservan las 13 variables del proyecto: frecuencia, importe medio, recencia, noches, tamaño del grupo, niños, canal digital y seis proporciones de uso de servicios. Se omiten las variables constantes. Se transforma con log1p frecuencia/importe/recencia y se estandarizan las variables antes de K-means. No se incluyen nombre, correo, ID, nivel de fidelización derivado ni valoraciones con ausencias.
+
+Se comparan k=2…6 sobre todos los clientes. La silhouette se mide en la misma muestra aleatoria de hasta 1.500 personas para cada candidato y se maximiza sin redondear. También se muestran Davies–Bouldin, tamaño del grupo menor y estabilidad ARI al repetir el k elegido con semillas 7 y 21. La estabilidad sobre los mismos datos no equivale a validación comercial. PCA solo muestra dos componentes; no modifica el espacio usado para el clustering.
+
+Los perfiles se nombran tras observar sus medias. Una silhouette cercana a 0,21 implica solapamiento. No se fuerzan cinco categorías ni se tratan los grupos como segmentos puros. Las afinidades de servicios son medias por cliente y describen los datos utilizados para formar grupos; no validan probabilidades de compra.
+
+`dist/downloads/evaluacion_segmentacion.json` permite consultar los candidatos y los parámetros. `segmentos_clientes.csv` incluye el perfil de cada cliente. Las recomendaciones utilizan el módulo comercial descrito en el apartado correspondiente.
+
+En Python 3.14, esta versión fija pandas 2.3.3 en lugar de 2.2.3. Si ya utilizas un entorno, actualiza las dependencias con `python -m pip install --only-binary=:all: -r requirements.txt`.
+
+## Perfiles de marketing: presentación comercial
+
+La vista principal de Segmentos utiliza lenguaje comercial y cuatro criterios complementarios:
+
+- Tipo de viaje: Familia, Pareja, Negocios, Grupo amigos y Solo.
+- Edad: 18–25, 26–35, 36–45, 46–60 y 61 o más.
+- Relación con el hotel: primera estancia (1), ya han vuelto (2–3), habituales (4–5), alta frecuencia (6 o más). Son etapas comerciales, no los niveles oficiales de fidelización de la base.
+- Gasto medio por estancia: cuatro tramos delimitados por los cuartiles del histórico.
+
+Cada criterio clasifica a las mismas 5.909 personas con estancias completadas. Por eso no deben sumarse los tamaños de grupos de criterios diferentes. Edad y tipo de viaje se toman de la última estancia completada, ordenada por salida/llegada/identificador. No describen necesariamente la edad ni las preferencias actuales. La edad no determina intereses.
+
+Las tarjetas muestran tamaño, peso de la audiencia, importe por estancia y noches, además de acciones orientativas y mensajes de ejemplo. Los servicios más elegidos se calculan como porcentaje de clientes que contrataron el servicio alguna vez en sus estancias completadas. No equivalen a probabilidades de compra.
+
+El cruce Edad × Tipo de viaje forma 25 combinaciones mutuamente excluyentes y permite consultar una audiencia concreta. No se envían campañas ni se demuestra un efecto sobre ventas. K-means se mantiene como análisis complementario dentro de un desplegable, sin forzar más clusters.
+
+Para actualizar únicamente estos perfiles:
+
+```bash
+python analysis/segmentacion_marketing.py
+```
+
+`analisis.py` y `segmentacion.py` también regeneran estos perfiles. Los datos están incluidos en results.json; además se exportan perfiles_marketing_clientes.csv y perfiles_marketing_resumen.json. La página Presentación incluye un paso comercial coherente con estas vistas.
+
+
+## Revisión de experiencia de uso (4 de noviembre de 2026)
+
+- Clientes muestra nombres ficticios, edad, país, hotel, fidelidad e historial con fechas; mantiene separadas reservas y estancias completadas.
+- Campañas utiliza las divisiones comerciales de la segmentación y permite elegir edad, tipo de viaje, recurrencia o gasto. El orden por nombre no equivale a un ranking de compra.
+- Recuperación utiliza nombres y una fecha de corte explícita (2026-11-04), excluyendo huéspedes con regreso posterior a su cancelación estimada. No muestra reservas como ingresos perdidos garantizados.
+- Las descargas de uso comercial identifican por nombres/contexto, no por códigos de cliente. La base original y las relaciones internas conservan sus claves para poder unir los registros.
+- La presentación explica la diferencia entre escenarios simulados y fichas con historial.
+- Demanda y Previsión mantienen el código y los datos previos: esta revisión no los recalcula ni cambia sus gráficos, métricas o controles.

@@ -10,7 +10,7 @@ services=['servicio_spa','servicio_restaurante','servicio_excursiones','servicio
 names=['Spa','Restaurante','Excursiones','Aparcamiento','Actividades infantiles','Gimnasio']
 r=json.loads((ROOT/'dist/results.json').read_text(encoding='utf-8'))
 segments={c['id']:c['segment'] for c in r['clients']}
-asof=pd.Timestamp('2026-10-29')
+asof=pd.Timestamp('2026-11-04')
 customers={}
 recovery=[]
 returned=0

@@ -3,13 +3,11 @@ from pathlib import Path
 import json, hashlib, sys
 import numpy as np
 import pandas as pd
-from sklearn.cluster import KMeans
-from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import silhouette_score, mean_absolute_error, mean_squared_error
+from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import TimeSeriesSplit
+from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-from sklearn.decomposition import PCA
 
 ROOT = Path(__file__).resolve().parents[1]
 source = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'data/reservas.csv'
@@ -37,36 +35,9 @@ audit = {
 }
 # NPS y días de cancelación son ausencias estructurales o falta de respuesta, no ceros.
 completed = df[df.estado_reserva.eq('Completada')].copy()
-cutoff = df.fecha_salida.max() + pd.Timedelta(days=1)
-g = completed.groupby('id_cliente')
-clients = g.agg(frecuencia=('id_reserva','size'),gasto_total=('importe_total','sum'),gasto_medio=('importe_total','mean'),noches=('noches','mean'),grupo=('tamano_grupo','mean'),ninos=('ninos','mean'),ultima=('fecha_salida','max'))
-clients['recencia'] = (cutoff-clients.ultima).dt.days
-for col in services: clients[col] = g[col].mean()
-clients['digital'] = completed.assign(v=completed.tipo_canal.eq('Digital').astype(int)).groupby('id_cliente').v.mean()
-features = ['frecuencia','gasto_medio','recencia','noches','grupo','ninos','digital'] + services
-X = clients[features].copy()
-for col in ['frecuencia','gasto_medio','recencia']: X[col] = np.log1p(X[col])
-scaler = StandardScaler()
-Z = scaler.fit_transform(X)
-models, scores = {}, []
-for k in range(2,7):
-    model = KMeans(n_clusters=k,random_state=42,n_init=10).fit(Z)
-    score = silhouette_score(Z,model.labels_,sample_size=min(1500,len(Z)),random_state=42)
-    models[k] = model
-    scores.append({'k':k,'silhouette':round(float(score),4)})
-best = max(scores,key=lambda x:x['silhouette'])['k']
-clients['cluster'] = models[best].labels_
-pca = PCA(n_components=2,random_state=42).fit(Z)
-coords = pca.transform(Z)
-centroids = clients.groupby('cluster')[features].mean()
-std = clients[features].std().replace(0,1)
-labels = {'frecuencia':'Clientes recurrentes','gasto_medio':'Estancias de alto importe','recencia':'Clientes por reactivar','noches':'Estancias largas','grupo':'Viajes en grupo','ninos':'Viajes con niños','digital':'Afinidad digital','servicio_spa':'Bienestar','servicio_restaurante':'Gastronomía','servicio_excursiones':'Experiencias y excursiones','servicio_aparcamiento':'Movilidad','servicio_infantil':'Perfil familiar','servicio_gimnasio':'Vida activa'}
-segments = []
-for i, row in centroids.iterrows():
-    c = clients[clients.cluster.eq(i)]
-    contrast = ((row-clients[features].mean())/std).sort_values(ascending=False)
-    primary = contrast.index[0]
-    segments.append({'id':int(i),'name':labels[primary], 'count':len(c),'share':len(c)/len(clients),'frequency':float(c.frecuencia.mean()),'spend':float(c.gasto_medio.mean()),'nights':float(c.noches.mean()),'recency':float(c.recencia.mean()),'children':float(c.ninos.mean()),'characteristics':[labels[v] for v in contrast.index[:3]],'services':dict(zip(service_names,[float(row[v]) for v in services]))})
+from segmentacion import segmentar
+clients, segments, clustering, points = segmentar(df)
+
 # Demanda = número de estancias completadas por mes de llegada, no ocupación.
 months = pd.period_range(df.fecha_llegada.min().to_period('M'),df.fecha_llegada.max().to_period('M'),freq='M')
 def temporal_features(periods, values):
@@ -112,14 +83,14 @@ customer_records = []
 for cid,c in clients.iterrows():
     last = latest.loc[cid]
     customer_records.append({'id':cid,'segment':int(c.cluster),'frequency':int(c.frecuencia),'spend':round(float(c.gasto_medio),2),'recency':int(c.recencia),'children':int(last.ninos),'trip':last.tipo_viaje,'hotel':last.hotel,'level':last.nivel_fidelizacion,'existing':[name for name,col in zip(service_names,services) if last[col]==1]})
-# Muestra de puntos para legibilidad; todos los clientes sí intervienen en el clustering.
-rng = np.random.default_rng(42)
-idx = rng.choice(len(clients),min(650,len(clients)),replace=False)
-points = [{'x':round(float(coords[j,0]),3),'y':round(float(coords[j,1]),3),'segment':int(clients.iloc[j].cluster),'spend':round(float(clients.iloc[j].gasto_medio),2),'frequency':int(clients.iloc[j].frecuencia),'id':str(clients.index[j])} for j in idx]
-result = {'audit':audit,'hotels':hotels,'aggregates':aggregates,'segments':segments,'clients':customer_records,'points':points,'clustering':{'k':best,'scores':scores,'silhouette':max(x['silhouette'] for x in scores),'features':features,'clients':len(clients),'excluded':int(df.id_cliente.nunique()-len(clients)),'pca_variance':float(pca.explained_variance_ratio_.sum()),'cutoff':str(cutoff.date())},'forecasts':forecasts,'service_names':service_names}
+result = {'audit':audit,'hotels':hotels,'aggregates':aggregates,'segments':segments,'clients':customer_records,'points':points,'clustering':clustering,'forecasts':forecasts,'service_names':service_names}
+from segmentacion_marketing import construir_marketing
+result['marketing'] = construir_marketing(df)
 out.mkdir(exist_ok=True)
 (out/'results.json').write_text(json.dumps(result,ensure_ascii=False,allow_nan=False,separators=(',',':')),encoding='utf8')
 (ROOT/'analysis/resultados.json').write_text(json.dumps({'audit':audit,'clustering':result['clustering'],'segments':segments,'forecasts':forecasts},ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8')
-clients.drop(columns='ultima').to_csv(out/'downloads/segmentos_clientes.csv',index=True)
+clients.drop(columns='ultima').assign(perfil=clients.cluster.map({s['id']:s['name'] for s in segments})).to_csv(out/'downloads/segmentos_clientes.csv',index=True)
 pd.DataFrame(aggregates).drop(columns='services').to_csv(out/'downloads/indicadores_mensuales.csv',index=False)
-print(json.dumps({'audit':audit,'k':best,'scores':scores,'segments':segments,'forecasts':{h:{k:f[k] for k in ['selected','mae','baseline_mae','train_end','test_start','test_end']} for h,f in forecasts.items()}},ensure_ascii=False,indent=2))
+from segmentacion_marketing import actualizar_marketing
+actualizar_marketing(source)
+print(json.dumps({'audit':audit,'k':clustering['k'],'scores':clustering['scores'],'segments':segments,'forecasts':{h:{k:f[k] for k in ['selected','mae','baseline_mae','train_end','test_start','test_end']} for h,f in forecasts.items()}},ensure_ascii=False,indent=2))

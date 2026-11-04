@@ -1,0 +1,978 @@
+{
+  "total": 5909,
+  "excluded": 242,
+  "dimensions": [
+    {
+      "id": "viaje",
+      "title": "Por tipo de viaje",
+      "heading": "Cómo viajan",
+      "note": "Tipo de viaje de la última estancia completada.",
+      "groups": [
+        {
+          "id": "0",
+          "label": "Familia",
+          "name": "Momentos en familia",
+          "action": "Proponer una estancia que combine comodidad para el grupo y actividades para compartir.",
+          "message": "Una escapada que disfrute toda la familia.",
+          "moment": "Antes de la llegada · Oferta familiar",
+          "top_services": [
+            "Actividades infantiles",
+            "Restaurante"
+          ],
+          "count": 1676,
+          "share": 0.2836351328481977,
+          "spend": 2490.598602647176,
+          "revenue": 18082238.5,
+          "nights": 6.446770787718603,
+          "frequency": 4.442124105011933,
+          "services": {
+            "Spa": 0.6085918854415274,
+            "Restaurante": 0.7380668257756563,
+            "Excursiones": 0.6127684964200477,
+            "Aparcamiento": 0.551909307875895,
+            "Actividades infantiles": 0.866945107398568,
+            "Gimnasio": 0.5399761336515513
+          }
+        },
+        {
+          "id": "1",
+          "label": "Pareja",
+          "name": "Escapadas para dos",
+          "action": "Preparar experiencias para dos y ofrecer servicios complementarios acordes con sus preferencias.",
+          "message": "Unos días para desconectar juntos.",
+          "moment": "Antes de la llegada · Experiencia para dos",
+          "top_services": [
+            "Restaurante",
+            "Spa"
+          ],
+          "count": 1882,
+          "share": 0.31849720764934847,
+          "spend": 1508.0539380616349,
+          "revenue": 12761704.75,
+          "nights": 5.143322762866985,
+          "frequency": 4.438894792773645,
+          "services": {
+            "Spa": 0.7555791710945803,
+            "Restaurante": 0.7683315621679064,
+            "Excursiones": 0.7364505844845909,
+            "Aparcamiento": 0.5249734325185972,
+            "Actividades infantiles": 0.33953241232731135,
+            "Gimnasio": 0.5212539851222104
+          }
+        },
+        {
+          "id": "2",
+          "label": "Negocios",
+          "name": "Estancias de trabajo",
+          "action": "Destacar servicios que faciliten la estancia y ofrecer opciones ajustadas a los horarios del viaje.",
+          "message": "Tu próxima estancia de trabajo, más cómoda.",
+          "moment": "Antes de la llegada · Servicios prácticos",
+          "top_services": [
+            "Restaurante",
+            "Gimnasio"
+          ],
+          "count": 1012,
+          "share": 0.17126417329497376,
+          "spend": 606.2762004839024,
+          "revenue": 2817655.34,
+          "nights": 2.7906573069050684,
+          "frequency": 4.297430830039525,
+          "services": {
+            "Spa": 0.6027667984189723,
+            "Restaurante": 0.7559288537549407,
+            "Excursiones": 0.6383399209486166,
+            "Aparcamiento": 0.691699604743083,
+            "Actividades infantiles": 0.3339920948616601,
+            "Gimnasio": 0.7025691699604744
+          }
+        },
+        {
+          "id": "3",
+          "label": "Grupo amigos",
+          "name": "Experiencias para compartir",
+          "action": "Proponer actividades compartidas y servicios que se puedan disfrutar en grupo.",
+          "message": "La próxima experiencia se vive en buena compañía.",
+          "moment": "Antes de la llegada · Experiencia de grupo",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 726,
+          "share": 0.12286342866813335,
+          "spend": 1594.6526286378876,
+          "revenue": 5061442.97,
+          "nights": 4.452632379035008,
+          "frequency": 4.356749311294766,
+          "services": {
+            "Spa": 0.6019283746556474,
+            "Restaurante": 0.7768595041322314,
+            "Excursiones": 0.7176308539944903,
+            "Aparcamiento": 0.5840220385674931,
+            "Actividades infantiles": 0.33746556473829203,
+            "Gimnasio": 0.5426997245179064
+          }
+        },
+        {
+          "id": "4",
+          "label": "Solo",
+          "name": "Viajar a tu ritmo",
+          "action": "Ofrecer una experiencia flexible basada en el interés declarado y en los servicios ya utilizados.",
+          "message": "Tu viaje, a tu manera.",
+          "moment": "Antes de la llegada · Propuesta individual",
+          "top_services": [
+            "Restaurante",
+            "Spa"
+          ],
+          "count": 613,
+          "share": 0.10374005753934676,
+          "spend": 1038.744620106921,
+          "revenue": 2958867.14,
+          "nights": 4.131776651875533,
+          "frequency": 4.505709624796085,
+          "services": {
+            "Spa": 0.634584013050571,
+            "Restaurante": 0.7455138662316476,
+            "Excursiones": 0.6264274061990212,
+            "Aparcamiento": 0.5562805872756933,
+            "Actividades infantiles": 0.3132137030995106,
+            "Gimnasio": 0.5856443719412724
+          }
+        }
+      ]
+    },
+    {
+      "id": "edad_grupo",
+      "title": "Por edad",
+      "heading": "En qué etapa están",
+      "note": "Edad registrada en la última estancia completada. La edad por sí sola no determina las preferencias.",
+      "groups": [
+        {
+          "id": "0",
+          "label": "18–25 años",
+          "name": "18–25 años",
+          "action": "Partir de restaurante y excursiones, los servicios utilizados por más clientes de esta franja, y cruzar después con el tipo de viaje para concretar el paquete.",
+          "message": "Tu próxima escapada empieza con un plan a tu medida.",
+          "moment": "Antes de la llegada · Personalización por preferencias",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 731,
+          "share": 0.12370959553223895,
+          "spend": 1529.044833588603,
+          "revenue": 4956327.529999999,
+          "nights": 4.6766423460585465,
+          "frequency": 4.387140902872777,
+          "services": {
+            "Spa": 0.6361149110807114,
+            "Restaurante": 0.7660738714090287,
+            "Excursiones": 0.6894664842681258,
+            "Aparcamiento": 0.5704514363885089,
+            "Actividades infantiles": 0.42544459644322846,
+            "Gimnasio": 0.5663474692202463
+          }
+        },
+        {
+          "id": "1",
+          "label": "26–35 años",
+          "name": "26–35 años",
+          "action": "Partir de restaurante y excursiones, los servicios utilizados por más clientes de esta franja, y cruzar después con el tipo de viaje para concretar el paquete.",
+          "message": "Haz de tu próxima escapada una experiencia para recordar.",
+          "moment": "Antes de la llegada · Personalización por preferencias",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 1568,
+          "share": 0.26535792858351664,
+          "spend": 1566.882078208794,
+          "revenue": 10693641.8,
+          "nights": 4.809706265483233,
+          "frequency": 4.317602040816326,
+          "services": {
+            "Spa": 0.6607142857142857,
+            "Restaurante": 0.7576530612244898,
+            "Excursiones": 0.6932397959183674,
+            "Aparcamiento": 0.5867346938775511,
+            "Actividades infantiles": 0.4815051020408163,
+            "Gimnasio": 0.5784438775510204
+          }
+        },
+        {
+          "id": "2",
+          "label": "36–45 años",
+          "name": "36–45 años",
+          "action": "Partir de restaurante y spa, los servicios utilizados por más clientes de esta franja, y cruzar después con el tipo de viaje para concretar el paquete.",
+          "message": "Una estancia que se adapta a tus planes.",
+          "moment": "Antes de la llegada · Personalización por preferencias",
+          "top_services": [
+            "Restaurante",
+            "Spa"
+          ],
+          "count": 1966,
+          "share": 0.33271281096632255,
+          "spend": 1583.0988708352384,
+          "revenue": 13878825.04,
+          "nights": 4.934807214307486,
+          "frequency": 4.455239064089522,
+          "services": {
+            "Spa": 0.6607324516785351,
+            "Restaurante": 0.7451678535096643,
+            "Excursiones": 0.6475076297049848,
+            "Aparcamiento": 0.5747711088504578,
+            "Actividades infantiles": 0.49745676500508645,
+            "Gimnasio": 0.5615462868769074
+          }
+        },
+        {
+          "id": "3",
+          "label": "46–60 años",
+          "name": "46–60 años",
+          "action": "Partir de restaurante y excursiones, los servicios utilizados por más clientes de esta franja, y cruzar después con el tipo de viaje para concretar el paquete.",
+          "message": "Tiempo para disfrutar, experiencias para elegir.",
+          "moment": "Antes de la llegada · Personalización por preferencias",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 1483,
+          "share": 0.25097309189372147,
+          "spend": 1645.266795049934,
+          "revenue": 10749667.11,
+          "nights": 5.089216534646918,
+          "frequency": 4.447741065407957,
+          "services": {
+            "Spa": 0.650708024275118,
+            "Restaurante": 0.7646662171274443,
+            "Excursiones": 0.6689143627781524,
+            "Aparcamiento": 0.559676331759946,
+            "Actividades infantiles": 0.5030343897505057,
+            "Gimnasio": 0.5630478759271746
+          }
+        },
+        {
+          "id": "4",
+          "label": "61 años o más",
+          "name": "61 años o más",
+          "action": "Partir de restaurante y spa, los servicios utilizados por más clientes de esta franja, y cruzar después con el tipo de viaje para concretar el paquete.",
+          "message": "Diseña tu próxima estancia con nosotros.",
+          "moment": "Antes de la llegada · Personalización por preferencias",
+          "top_services": [
+            "Restaurante",
+            "Spa"
+          ],
+          "count": 161,
+          "share": 0.027246573024200374,
+          "spend": 1823.0722718585937,
+          "revenue": 1403447.22,
+          "nights": 5.37063717914713,
+          "frequency": 4.60248447204969,
+          "services": {
+            "Spa": 0.7018633540372671,
+            "Restaurante": 0.7577639751552795,
+            "Excursiones": 0.6708074534161491,
+            "Aparcamiento": 0.5031055900621118,
+            "Actividades infantiles": 0.4782608695652174,
+            "Gimnasio": 0.5590062111801242
+          }
+        }
+      ]
+    },
+    {
+      "id": "relacion",
+      "title": "Por relación con el hotel",
+      "heading": "Cómo vuelve cada cliente",
+      "note": "Etapas comerciales según estancias completadas: 1, 2–3, 4–5 y 6 o más. Son distintas de los niveles Silver, Gold y Platinum de la base.",
+      "groups": [
+        {
+          "id": "0",
+          "label": "Primera estancia",
+          "name": "Primera estancia",
+          "action": "Diseñar una bienvenida y facilitar que el cliente descubra los servicios del hotel.",
+          "message": "Tu primera estancia es el comienzo.",
+          "moment": "Después de la estancia · Fidelización",
+          "top_services": [
+            "Restaurante",
+            "Spa"
+          ],
+          "count": 1438,
+          "share": 0.24335759011677102,
+          "spend": 1586.354388038943,
+          "revenue": 2281177.61,
+          "nights": 4.903337969401947,
+          "frequency": 1.0,
+          "services": {
+            "Spa": 0.35118219749652296,
+            "Restaurante": 0.4534075104311544,
+            "Excursiones": 0.33518776077885953,
+            "Aparcamiento": 0.2573018080667594,
+            "Actividades infantiles": 0.2899860917941586,
+            "Gimnasio": 0.2566063977746871
+          }
+        },
+        {
+          "id": "1",
+          "label": "Ya han vuelto",
+          "name": "Ya han vuelto",
+          "action": "Reconocer su regreso y proponer una experiencia basada en sus visitas anteriores.",
+          "message": "Nos encantará volver a recibirte.",
+          "moment": "Después de la estancia · Fidelización",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 1989,
+          "share": 0.3366051785412083,
+          "spend": 1600.2257625272332,
+          "revenue": 7705252.45,
+          "nights": 4.937238143120497,
+          "frequency": 2.421820010055304,
+          "services": {
+            "Spa": 0.604323780794369,
+            "Restaurante": 0.7370537958773253,
+            "Excursiones": 0.6314731020613373,
+            "Aparcamiento": 0.49824032176973354,
+            "Actividades infantiles": 0.4308697838109603,
+            "Gimnasio": 0.5057817998994469
+          }
+        },
+        {
+          "id": "2",
+          "label": "Habituales",
+          "name": "Habituales",
+          "action": "Preparar una propuesta de fidelización y reconocer sus preferencias habituales.",
+          "message": "Cada visita merece una nueva experiencia.",
+          "moment": "Después de la estancia · Fidelización",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 1040,
+          "share": 0.17600270773396515,
+          "spend": 1615.1128514423076,
+          "revenue": 7437821.08,
+          "nights": 4.9418750000000005,
+          "frequency": 4.434615384615385,
+          "services": {
+            "Spa": 0.8009615384615385,
+            "Restaurante": 0.9048076923076923,
+            "Excursiones": 0.8326923076923077,
+            "Aparcamiento": 0.7048076923076924,
+            "Actividades infantiles": 0.5625,
+            "Gimnasio": 0.676923076923077
+          }
+        },
+        {
+          "id": "3",
+          "label": "Alta frecuencia",
+          "name": "Alta frecuencia",
+          "action": "Ofrecer un trato personalizado y valorar ventajas por su relación continuada con la cadena.",
+          "message": "Gracias por seguir eligiéndonos.",
+          "moment": "Después de la estancia · Fidelización",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 1442,
+          "share": 0.2440345236080555,
+          "spend": 1578.8325434870703,
+          "revenue": 24257657.560000002,
+          "nights": 4.898294037886564,
+          "frequency": 10.54507628294036,
+          "services": {
+            "Spa": 0.9278779472954231,
+            "Restaurante": 0.9778085991678225,
+            "Excursiones": 0.9431345353675451,
+            "Aparcamiento": 0.8904299583911235,
+            "Actividades infantiles": 0.6990291262135923,
+            "Gimnasio": 0.8814147018030514
+          }
+        }
+      ]
+    },
+    {
+      "id": "valor",
+      "title": "Por gasto",
+      "heading": "Cuánto gastan por estancia",
+      "note": "Se divide el importe medio por estancia en cuatro tramos según los cuartiles de esta base. Incluye alojamiento y servicios; no es beneficio ni disposición a pagar.",
+      "groups": [
+        {
+          "id": "0",
+          "label": "Gasto contenido",
+          "name": "Gasto contenido",
+          "action": "Probar un paquete sencillo con precio total claro y servicios opcionales fáciles de comparar.",
+          "message": "Una propuesta que encaje con tu próxima estancia.",
+          "moment": "Antes de la llegada · Paquete de servicios",
+          "top_services": [
+            "Restaurante",
+            "Gimnasio"
+          ],
+          "count": 1478,
+          "share": 0.25012692502961587,
+          "spend": 584.7842673805419,
+          "revenue": 3459405.9899999998,
+          "nights": 2.8028885989052266,
+          "frequency": 3.817997293640054,
+          "services": {
+            "Spa": 0.5690121786197564,
+            "Restaurante": 0.7117726657645467,
+            "Excursiones": 0.5872801082543978,
+            "Aparcamiento": 0.6014884979702301,
+            "Actividades infantiles": 0.2780784844384303,
+            "Gimnasio": 0.6035182679296346
+          }
+        },
+        {
+          "id": "1",
+          "label": "Gasto intermedio",
+          "name": "Gasto intermedio",
+          "action": "Proponer un complemento afín a sus preferencias y mostrar el coste añadido de forma clara.",
+          "message": "Una propuesta que encaje con tu próxima estancia.",
+          "moment": "Antes de la llegada · Paquete de servicios",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 1477,
+          "share": 0.2499576916567947,
+          "spend": 1227.0674475948792,
+          "revenue": 8792342.7,
+          "nights": 4.530089936439384,
+          "frequency": 4.773188896411646,
+          "services": {
+            "Spa": 0.7224102911306702,
+            "Restaurante": 0.7758970886932972,
+            "Excursiones": 0.7251184834123223,
+            "Aparcamiento": 0.5890318212593094,
+            "Actividades infantiles": 0.37034529451591064,
+            "Gimnasio": 0.5809072444143534
+          }
+        },
+        {
+          "id": "2",
+          "label": "Gasto medio-alto",
+          "name": "Gasto medio-alto",
+          "action": "Diseñar una estancia con varias experiencias y contrastar cuáles aportan más valor al cliente.",
+          "message": "Una propuesta que encaje con tu próxima estancia.",
+          "moment": "Antes de la llegada · Paquete de servicios",
+          "top_services": [
+            "Restaurante",
+            "Excursiones"
+          ],
+          "count": 1477,
+          "share": 0.2499576916567947,
+          "spend": 1786.8799389685962,
+          "revenue": 12255977.9,
+          "nights": 5.446833625149819,
+          "frequency": 4.653351387948544,
+          "services": {
+            "Spa": 0.6973595125253893,
+            "Restaurante": 0.7752200406228842,
+            "Excursiones": 0.7190250507786052,
+            "Aparcamiento": 0.5524712254570074,
+            "Actividades infantiles": 0.4969532836831415,
+            "Gimnasio": 0.5457007447528774
+          }
+        },
+        {
+          "id": "3",
+          "label": "Mayor gasto",
+          "name": "Mayor gasto",
+          "action": "Preparar experiencias diferenciales y atención personalizada, revisando antes el historial individual.",
+          "message": "Una propuesta que encaje con tu próxima estancia.",
+          "moment": "Antes de la llegada · Paquete de servicios",
+          "top_services": [
+            "Actividades infantiles",
+            "Restaurante"
+          ],
+          "count": 1477,
+          "share": 0.2499576916567947,
+          "spend": 2778.949971382754,
+          "revenue": 17174182.110000003,
+          "nights": 6.902824116215243,
+          "frequency": 4.405551794177387,
+          "services": {
+            "Spa": 0.6364251861882194,
+            "Restaurante": 0.7623561272850372,
+            "Excursiones": 0.6519972918077184,
+            "Aparcamiento": 0.5436696005416385,
+            "Actividades infantiles": 0.7955314827352742,
+            "Gimnasio": 0.5375761679079215
+          }
+        }
+      ]
+    }
+  ],
+  "cross": [
+    {
+      "age": "18–25 años",
+      "trip": "Familia",
+      "count": 151,
+      "share": 0.02555423929598917,
+      "spend": 2474.6904808568665,
+      "revenue": 1590598.31,
+      "nights": 6.322845496100644,
+      "frequency": 4.417218543046357,
+      "services": {
+        "Spa": 0.6026490066225165,
+        "Restaurante": 0.7483443708609272,
+        "Excursiones": 0.6556291390728477,
+        "Aparcamiento": 0.5364238410596026,
+        "Actividades infantiles": 0.8609271523178808,
+        "Gimnasio": 0.543046357615894
+      }
+    },
+    {
+      "age": "18–25 años",
+      "trip": "Pareja",
+      "count": 151,
+      "share": 0.02555423929598917,
+      "spend": 1474.6042434395224,
+      "revenue": 1023498.5199999998,
+      "nights": 5.012033648660438,
+      "frequency": 4.509933774834437,
+      "services": {
+        "Spa": 0.7218543046357616,
+        "Restaurante": 0.7880794701986755,
+        "Excursiones": 0.7086092715231788,
+        "Aparcamiento": 0.48344370860927155,
+        "Actividades infantiles": 0.33774834437086093,
+        "Gimnasio": 0.48344370860927155
+      }
+    },
+    {
+      "age": "18–25 años",
+      "trip": "Negocios",
+      "count": 112,
+      "share": 0.018954137755965477,
+      "spend": 582.4749168871185,
+      "revenue": 313286.2,
+      "nights": 2.679398217356905,
+      "frequency": 4.5,
+      "services": {
+        "Spa": 0.625,
+        "Restaurante": 0.7767857142857143,
+        "Excursiones": 0.6339285714285714,
+        "Aparcamiento": 0.7321428571428571,
+        "Actividades infantiles": 0.33035714285714285,
+        "Gimnasio": 0.7321428571428571
+      }
+    },
+    {
+      "age": "18–25 años",
+      "trip": "Grupo amigos",
+      "count": 212,
+      "share": 0.03587747503807751,
+      "spend": 1609.3990950262826,
+      "revenue": 1495673.19,
+      "nights": 4.574189083407706,
+      "frequency": 4.3254716981132075,
+      "services": {
+        "Spa": 0.6084905660377359,
+        "Restaurante": 0.7641509433962265,
+        "Excursiones": 0.75,
+        "Aparcamiento": 0.5801886792452831,
+        "Actividades infantiles": 0.2971698113207547,
+        "Gimnasio": 0.5613207547169812
+      }
+    },
+    {
+      "age": "18–25 años",
+      "trip": "Solo",
+      "count": 105,
+      "share": 0.017769504146217634,
+      "spend": 1094.842582357952,
+      "revenue": 533271.31,
+      "nights": 4.164172553175875,
+      "frequency": 4.171428571428572,
+      "services": {
+        "Spa": 0.6285714285714286,
+        "Restaurante": 0.7523809523809524,
+        "Excursiones": 0.6476190476190476,
+        "Aparcamiento": 0.5523809523809524,
+        "Actividades infantiles": 0.2857142857142857,
+        "Gimnasio": 0.5523809523809524
+      }
+    },
+    {
+      "age": "26–35 años",
+      "trip": "Familia",
+      "count": 410,
+      "share": 0.06938568285665933,
+      "spend": 2482.13207515233,
+      "revenue": 4231660.82,
+      "nights": 6.446858201514657,
+      "frequency": 4.180487804878049,
+      "services": {
+        "Spa": 0.6317073170731707,
+        "Restaurante": 0.7658536585365854,
+        "Excursiones": 0.6268292682926829,
+        "Aparcamiento": 0.551219512195122,
+        "Actividades infantiles": 0.875609756097561,
+        "Gimnasio": 0.5536585365853659
+      }
+    },
+    {
+      "age": "26–35 años",
+      "trip": "Pareja",
+      "count": 428,
+      "share": 0.0724318835674395,
+      "spend": 1480.2905380786476,
+      "revenue": 2882900.8000000003,
+      "nights": 5.051973861062799,
+      "frequency": 4.338785046728972,
+      "services": {
+        "Spa": 0.7546728971962616,
+        "Restaurante": 0.7593457943925234,
+        "Excursiones": 0.75,
+        "Aparcamiento": 0.5700934579439252,
+        "Actividades infantiles": 0.352803738317757,
+        "Gimnasio": 0.5186915887850467
+      }
+    },
+    {
+      "age": "26–35 años",
+      "trip": "Negocios",
+      "count": 281,
+      "share": 0.04755457776273481,
+      "spend": 630.4013185450864,
+      "revenue": 855221.87,
+      "nights": 2.838351941225753,
+      "frequency": 4.516014234875445,
+      "services": {
+        "Spa": 0.6334519572953736,
+        "Restaurante": 0.7437722419928826,
+        "Excursiones": 0.6797153024911032,
+        "Aparcamiento": 0.693950177935943,
+        "Actividades infantiles": 0.3309608540925267,
+        "Gimnasio": 0.7046263345195729
+      }
+    },
+    {
+      "age": "26–35 años",
+      "trip": "Grupo amigos",
+      "count": 256,
+      "share": 0.043323743442206804,
+      "spend": 1645.5756952267848,
+      "revenue": 1836598.78,
+      "nights": 4.398458753632959,
+      "frequency": 4.4296875,
+      "services": {
+        "Spa": 0.6015625,
+        "Restaurante": 0.7734375,
+        "Excursiones": 0.75390625,
+        "Aparcamiento": 0.5703125,
+        "Actividades infantiles": 0.37109375,
+        "Gimnasio": 0.5703125
+      }
+    },
+    {
+      "age": "26–35 años",
+      "trip": "Solo",
+      "count": 193,
+      "share": 0.032662040954476224,
+      "spend": 1073.6914457618989,
+      "revenue": 887259.53,
+      "nights": 4.210261205737553,
+      "frequency": 4.124352331606218,
+      "services": {
+        "Spa": 0.6321243523316062,
+        "Restaurante": 0.7357512953367875,
+        "Excursiones": 0.6476683937823834,
+        "Aparcamiento": 0.5647668393782384,
+        "Actividades infantiles": 0.29533678756476683,
+        "Gimnasio": 0.5906735751295337
+      }
+    },
+    {
+      "age": "36–45 años",
+      "trip": "Familia",
+      "count": 572,
+      "share": 0.09680148925368083,
+      "spend": 2491.3512794329386,
+      "revenue": 6202714.779999999,
+      "nights": 6.465037296345008,
+      "frequency": 4.465034965034965,
+      "services": {
+        "Spa": 0.6171328671328671,
+        "Restaurante": 0.722027972027972,
+        "Excursiones": 0.5961538461538461,
+        "Aparcamiento": 0.5629370629370629,
+        "Actividades infantiles": 0.8566433566433567,
+        "Gimnasio": 0.5209790209790209
+      }
+    },
+    {
+      "age": "36–45 años",
+      "trip": "Pareja",
+      "count": 660,
+      "share": 0.11169402606193941,
+      "spend": 1520.100266005354,
+      "revenue": 4633843.35,
+      "nights": 5.181024400063887,
+      "frequency": 4.590909090909091,
+      "services": {
+        "Spa": 0.7651515151515151,
+        "Restaurante": 0.7545454545454545,
+        "Excursiones": 0.7166666666666667,
+        "Aparcamiento": 0.5181818181818182,
+        "Actividades infantiles": 0.3515151515151515,
+        "Gimnasio": 0.5318181818181819
+      }
+    },
+    {
+      "age": "36–45 años",
+      "trip": "Negocios",
+      "count": 365,
+      "share": 0.06177018107970892,
+      "spend": 611.1001366911844,
+      "revenue": 1009045.84,
+      "nights": 2.7925235665635837,
+      "frequency": 4.178082191780822,
+      "services": {
+        "Spa": 0.5945205479452055,
+        "Restaurante": 0.7643835616438356,
+        "Excursiones": 0.6219178082191781,
+        "Aparcamiento": 0.6931506849315069,
+        "Actividades infantiles": 0.3506849315068493,
+        "Gimnasio": 0.7013698630136986
+      }
+    },
+    {
+      "age": "36–45 años",
+      "trip": "Grupo amigos",
+      "count": 176,
+      "share": 0.029785073616517176,
+      "spend": 1520.8824163503816,
+      "revenue": 1094665.23,
+      "nights": 4.429668943440479,
+      "frequency": 4.051136363636363,
+      "services": {
+        "Spa": 0.5795454545454546,
+        "Restaurante": 0.7727272727272727,
+        "Excursiones": 0.6477272727272727,
+        "Aparcamiento": 0.6306818181818182,
+        "Actividades infantiles": 0.35795454545454547,
+        "Gimnasio": 0.4772727272727273
+      }
+    },
+    {
+      "age": "36–45 años",
+      "trip": "Solo",
+      "count": 193,
+      "share": 0.032662040954476224,
+      "spend": 1001.6912823469149,
+      "revenue": 938555.8400000001,
+      "nights": 4.069744611066186,
+      "frequency": 4.8549222797927465,
+      "services": {
+        "Spa": 0.6321243523316062,
+        "Restaurante": 0.7202072538860104,
+        "Excursiones": 0.6113989637305699,
+        "Aparcamiento": 0.5284974093264249,
+        "Actividades infantiles": 0.33678756476683935,
+        "Gimnasio": 0.5958549222797928
+      }
+    },
+    {
+      "age": "46–60 años",
+      "trip": "Familia",
+      "count": 482,
+      "share": 0.08157048569978,
+      "spend": 2503.0018569986773,
+      "revenue": 5310132.0,
+      "nights": 6.490785895142437,
+      "frequency": 4.574688796680498,
+      "services": {
+        "Spa": 0.5767634854771784,
+        "Restaurante": 0.7261410788381742,
+        "Excursiones": 0.6016597510373444,
+        "Aparcamiento": 0.5435684647302904,
+        "Actividades infantiles": 0.8775933609958506,
+        "Gimnasio": 0.5456431535269709
+      }
+    },
+    {
+      "age": "46–60 años",
+      "trip": "Pareja",
+      "count": 570,
+      "share": 0.09646302250803858,
+      "spend": 1508.2533022426762,
+      "revenue": 3664247.5999999996,
+      "nights": 5.158440348704125,
+      "frequency": 4.291228070175438,
+      "services": {
+        "Spa": 0.7543859649122807,
+        "Restaurante": 0.7859649122807018,
+        "Excursiones": 0.7543859649122807,
+        "Aparcamiento": 0.5228070175438596,
+        "Actividades infantiles": 0.32105263157894737,
+        "Gimnasio": 0.519298245614035
+      }
+    },
+    {
+      "age": "46–60 años",
+      "trip": "Negocios",
+      "count": 241,
+      "share": 0.04078524284989,
+      "spend": 588.1269832430169,
+      "revenue": 618373.29,
+      "nights": 2.8088019237779176,
+      "frequency": 4.195020746887967,
+      "services": {
+        "Spa": 0.5643153526970954,
+        "Restaurante": 0.7510373443983402,
+        "Excursiones": 0.6307053941908713,
+        "Aparcamiento": 0.6639004149377593,
+        "Actividades infantiles": 0.31950207468879666,
+        "Gimnasio": 0.6887966804979253
+      }
+    },
+    {
+      "age": "46–60 años",
+      "trip": "Grupo amigos",
+      "count": 77,
+      "share": 0.013030969707226265,
+      "spend": 1558.7181520715228,
+      "revenue": 579005.97,
+      "nights": 4.360071993391134,
+      "frequency": 4.7272727272727275,
+      "services": {
+        "Spa": 0.6233766233766234,
+        "Restaurante": 0.8181818181818182,
+        "Excursiones": 0.6493506493506493,
+        "Aparcamiento": 0.5324675324675324,
+        "Actividades infantiles": 0.3116883116883117,
+        "Gimnasio": 0.5454545454545454
+      }
+    },
+    {
+      "age": "46–60 años",
+      "trip": "Solo",
+      "count": 113,
+      "share": 0.019123371128786596,
+      "spend": 991.3228233299994,
+      "revenue": 577908.25,
+      "nights": 4.122048792387432,
+      "frequency": 5.04424778761062,
+      "services": {
+        "Spa": 0.6460176991150443,
+        "Restaurante": 0.8141592920353983,
+        "Excursiones": 0.6194690265486725,
+        "Aparcamiento": 0.6106194690265486,
+        "Actividades infantiles": 0.34513274336283184,
+        "Gimnasio": 0.6017699115044248
+      }
+    },
+    {
+      "age": "61 años o más",
+      "trip": "Familia",
+      "count": 61,
+      "share": 0.01032323574208834,
+      "spend": 2481.8199623905243,
+      "revenue": 747132.59,
+      "nights": 6.233871683871684,
+      "frequency": 5.0,
+      "services": {
+        "Spa": 0.639344262295082,
+        "Restaurante": 0.7704918032786885,
+        "Excursiones": 0.6557377049180327,
+        "Aparcamiento": 0.5573770491803278,
+        "Actividades infantiles": 0.8360655737704918,
+        "Gimnasio": 0.5737704918032787
+      }
+    },
+    {
+      "age": "61 años o más",
+      "trip": "Pareja",
+      "count": 73,
+      "share": 0.012354036215941784,
+      "spend": 1629.5529114124463,
+      "revenue": 557214.48,
+      "nights": 5.491567718212956,
+      "frequency": 4.657534246575342,
+      "services": {
+        "Spa": 0.7534246575342466,
+        "Restaurante": 0.7671232876712328,
+        "Excursiones": 0.7534246575342466,
+        "Aparcamiento": 0.4246575342465753,
+        "Actividades infantiles": 0.3013698630136986,
+        "Gimnasio": 0.5342465753424658
+      }
+    },
+    {
+      "age": "61 años o más",
+      "trip": "Negocios",
+      "count": 13,
+      "share": 0.0022000338466745643,
+      "spend": 490.87698717948723,
+      "revenue": 21728.140000000003,
+      "nights": 2.329487179487179,
+      "frequency": 3.076923076923077,
+      "services": {
+        "Spa": 0.6923076923076923,
+        "Restaurante": 0.6923076923076923,
+        "Excursiones": 0.38461538461538464,
+        "Aparcamiento": 0.7692307692307693,
+        "Actividades infantiles": 0.23076923076923078,
+        "Gimnasio": 0.6923076923076923
+      }
+    },
+    {
+      "age": "61 años o más",
+      "trip": "Grupo amigos",
+      "count": 5,
+      "share": 0.0008461668641056016,
+      "spend": 1512.2438560606063,
+      "revenue": 55499.799999999996,
+      "nights": 4.306060606060607,
+      "frequency": 7.0,
+      "services": {
+        "Spa": 0.8,
+        "Restaurante": 1.0,
+        "Excursiones": 1.0,
+        "Aparcamiento": 0.6,
+        "Actividades infantiles": 0.0,
+        "Gimnasio": 0.6
+      }
+    },
+    {
+      "age": "61 años o más",
+      "trip": "Solo",
+      "count": 9,
+      "share": 0.001523100355390083,
+      "spend": 1024.8483796296298,
+      "revenue": 21872.210000000003,
+      "nights": 3.523148148148148,
+      "frequency": 2.3333333333333335,
+      "services": {
+        "Spa": 0.6666666666666666,
+        "Restaurante": 0.5555555555555556,
+        "Excursiones": 0.3333333333333333,
+        "Aparcamiento": 0.3333333333333333,
+        "Actividades infantiles": 0.1111111111111111,
+        "Gimnasio": 0.4444444444444444
+      }
+    }
+  ],
+  "age_labels": [
+    "18–25 años",
+    "26–35 años",
+    "36–45 años",
+    "46–60 años",
+    "61 años o más"
+  ],
+  "trip_labels": [
+    "Familia",
+    "Pareja",
+    "Negocios",
+    "Grupo amigos",
+    "Solo"
+  ],
+  "quartiles": [
+    927.02,
+    1484.73,
+    2152.54
+  ],
+  "note": "Cada vista reparte a las mismas personas con un criterio diferente. No se deben sumar las audiencias de vistas distintas. Son perfiles comerciales, no grupos nuevos aprendidos por K-means."
+}

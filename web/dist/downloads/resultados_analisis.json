@@ -24,29 +24,69 @@
   },
   "clustering": {
     "k": 2,
+    "silhouette": 0.20843377463432095,
     "scores": [
       {
         "k": 2,
-        "silhouette": 0.2107
+        "silhouette": 0.20843377463432095,
+        "davies_bouldin": 1.7858601193713646,
+        "inertia": 61984.17098556025,
+        "sizes": [
+          1768,
+          4141
+        ]
       },
       {
         "k": 3,
-        "silhouette": 0.1441
+        "silhouette": 0.1431083055536272,
+        "davies_bouldin": 2.2738028989335497,
+        "inertia": 56409.14156902708,
+        "sizes": [
+          1668,
+          2686,
+          1555
+        ]
       },
       {
         "k": 4,
-        "silhouette": 0.1208
+        "silhouette": 0.11229411698935284,
+        "davies_bouldin": 2.2189141408686943,
+        "inertia": 52934.69734641439,
+        "sizes": [
+          1600,
+          1691,
+          1264,
+          1354
+        ]
       },
       {
         "k": 5,
-        "silhouette": 0.123
+        "silhouette": 0.1156939646821636,
+        "davies_bouldin": 2.274352777573194,
+        "inertia": 50697.98679499161,
+        "sizes": [
+          1233,
+          1022,
+          957,
+          1566,
+          1131
+        ]
       },
       {
         "k": 6,
-        "silhouette": 0.0977
+        "silhouette": 0.09650250415861845,
+        "davies_bouldin": 2.4299236349369284,
+        "inertia": 49040.056212597345,
+        "sizes": [
+          1033,
+          659,
+          1227,
+          945,
+          1116,
+          929
+        ]
       }
     ],
-    "silhouette": 0.2107,
     "features": [
       "frecuencia",
       "gasto_medio",
@@ -62,10 +102,36 @@
       "servicio_infantil",
       "servicio_gimnasio"
     ],
+    "feature_labels": [
+      "Frecuencia de estancias",
+      "Importe por estancia",
+      "Tiempo sin regresar",
+      "Duración de estancia",
+      "Tamaño del grupo",
+      "Viajes con niños",
+      "Uso de canales digitales",
+      "Spa",
+      "Restaurante",
+      "Excursiones",
+      "Aparcamiento",
+      "Actividades infantiles",
+      "Gimnasio"
+    ],
+    "constant_features_excluded": [],
     "clients": 5909,
     "excluded": 242,
     "pca_variance": 0.3813351033534583,
-    "cutoff": "2026-10-11"
+    "pca_components": 2,
+    "cutoff": "2026-10-11",
+    "sample_size": 1500,
+    "plot_sample_size": 650,
+    "davies_bouldin": 1.7858601193713646,
+    "stability_ari": [
+      1.0,
+      1.0
+    ],
+    "seed": 42,
+    "scope": "Descripción retrospectiva de clientes con estancias completadas; sin validación comercial."
   },
   "segments": [
     {
@@ -74,16 +140,34 @@
       "count": 1768,
       "share": 0.2992046031477407,
       "frequency": 4.371606334841629,
-      "spend": 2539.784335225099,
+      "spend": 2539.7843352250993,
       "nights": 6.548247760141853,
       "recency": 524.9745475113123,
       "children": 1.506388924575752,
+      "group_size": 3.60424426608286,
+      "digital_share": 0.6671352645891893,
       "characteristics": [
         "Viajes con niños",
-        "Perfil familiar",
-        "Estancias de alto importe"
+        "Actividades infantiles",
+        "Importe por estancia"
       ],
+      "action": "Proponer actividades infantiles y revisar servicios para el grupo familiar.",
       "services": {
+        "Spa": 0.27730886039314245,
+        "Restaurante": 0.43393820836708175,
+        "Excursiones": 0.313638606636174,
+        "Aparcamiento": 0.23762221754570143,
+        "Actividades infantiles": 0.7057142781130024,
+        "Gimnasio": 0.23643423154802495
+      },
+      "mean_features": {
+        "Frecuencia de estancias": 4.371606334841629,
+        "Importe por estancia": 2539.7843352250993,
+        "Tiempo sin regresar": 524.9745475113123,
+        "Duración de estancia": 6.548247760141853,
+        "Tamaño del grupo": 3.60424426608286,
+        "Viajes con niños": 1.506388924575752,
+        "Uso de canales digitales": 0.6671352645891893,
         "Spa": 0.27730886039314245,
         "Restaurante": 0.43393820836708175,
         "Excursiones": 0.313638606636174,
@@ -94,20 +178,38 @@
     },
     {
       "id": 1,
-      "name": "Bienestar",
+      "name": "Viajes principalmente sin niños",
       "count": 4141,
       "share": 0.7007953968522592,
       "frequency": 4.429847862835064,
-      "spend": 1190.5534509048653,
+      "spend": 1190.553450904865,
       "nights": 4.225248642687345,
       "recency": 538.3037913547453,
       "children": 0.04146331774748205,
+      "group_size": 1.9150415117131048,
+      "digital_share": 0.6268481757643062,
       "characteristics": [
-        "Bienestar",
-        "Experiencias y excursiones",
-        "Movilidad"
+        "Spa",
+        "Excursiones",
+        "Aparcamiento"
       ],
+      "action": "Adaptar experiencias al interés declarado y revisar servicios ya contratados.",
       "services": {
+        "Spa": 0.3664991813367603,
+        "Restaurante": 0.4527439155919307,
+        "Excursiones": 0.3806709622987751,
+        "Aparcamiento": 0.2743903220997688,
+        "Actividades infantiles": 0.11071386600399596,
+        "Gimnasio": 0.2661704404051985
+      },
+      "mean_features": {
+        "Frecuencia de estancias": 4.429847862835064,
+        "Importe por estancia": 1190.553450904865,
+        "Tiempo sin regresar": 538.3037913547453,
+        "Duración de estancia": 4.225248642687345,
+        "Tamaño del grupo": 1.9150415117131048,
+        "Viajes con niños": 0.04146331774748205,
+        "Uso de canales digitales": 0.6268481757643062,
         "Spa": 0.3664991813367603,
         "Restaurante": 0.4527439155919307,
         "Excursiones": 0.3806709622987751,
