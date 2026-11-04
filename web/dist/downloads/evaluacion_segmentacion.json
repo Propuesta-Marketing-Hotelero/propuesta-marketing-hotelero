@@ -1,0 +1,111 @@
+{
+  "k": 2,
+  "silhouette": 0.20843377463432095,
+  "scores": [
+    {
+      "k": 2,
+      "silhouette": 0.20843377463432095,
+      "davies_bouldin": 1.7858601193713646,
+      "inertia": 61984.17098556025,
+      "sizes": [
+        1768,
+        4141
+      ]
+    },
+    {
+      "k": 3,
+      "silhouette": 0.1431083055536272,
+      "davies_bouldin": 2.2738028989335497,
+      "inertia": 56409.14156902708,
+      "sizes": [
+        1668,
+        2686,
+        1555
+      ]
+    },
+    {
+      "k": 4,
+      "silhouette": 0.11229411698935284,
+      "davies_bouldin": 2.2189141408686943,
+      "inertia": 52934.69734641439,
+      "sizes": [
+        1600,
+        1691,
+        1264,
+        1354
+      ]
+    },
+    {
+      "k": 5,
+      "silhouette": 0.1156939646821636,
+      "davies_bouldin": 2.274352777573194,
+      "inertia": 50697.98679499161,
+      "sizes": [
+        1233,
+        1022,
+        957,
+        1566,
+        1131
+      ]
+    },
+    {
+      "k": 6,
+      "silhouette": 0.09650250415861845,
+      "davies_bouldin": 2.4299236349369284,
+      "inertia": 49040.056212597345,
+      "sizes": [
+        1033,
+        659,
+        1227,
+        945,
+        1116,
+        929
+      ]
+    }
+  ],
+  "features": [
+    "frecuencia",
+    "gasto_medio",
+    "recencia",
+    "noches",
+    "grupo",
+    "ninos",
+    "digital",
+    "servicio_spa",
+    "servicio_restaurante",
+    "servicio_excursiones",
+    "servicio_aparcamiento",
+    "servicio_infantil",
+    "servicio_gimnasio"
+  ],
+  "feature_labels": [
+    "Frecuencia de estancias",
+    "Importe por estancia",
+    "Tiempo sin regresar",
+    "Duración de estancia",
+    "Tamaño del grupo",
+    "Viajes con niños",
+    "Uso de canales digitales",
+    "Spa",
+    "Restaurante",
+    "Excursiones",
+    "Aparcamiento",
+    "Actividades infantiles",
+    "Gimnasio"
+  ],
+  "constant_features_excluded": [],
+  "clients": 5909,
+  "excluded": 242,
+  "pca_variance": 0.3813351033534583,
+  "pca_components": 2,
+  "cutoff": "2026-10-11",
+  "sample_size": 1500,
+  "plot_sample_size": 650,
+  "davies_bouldin": 1.7858601193713646,
+  "stability_ari": [
+    1.0,
+    1.0
+  ],
+  "seed": 42,
+  "scope": "Descripción retrospectiva de clientes con estancias completadas; sin validación comercial."
+}

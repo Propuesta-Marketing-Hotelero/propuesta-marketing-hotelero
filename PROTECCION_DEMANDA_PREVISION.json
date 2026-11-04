@@ -1,0 +1,37 @@
+{
+  "funcion_demanda": {
+    "sha256_antes": "eed329b47ca3dffdadd1a59ae9cd0efa56c2bf64f1f14e0e73dbbffc8ae729a0",
+    "sha256_despues": "eed329b47ca3dffdadd1a59ae9cd0efa56c2bf64f1f14e0e73dbbffc8ae729a0",
+    "identico": true
+  },
+  "funcion_updateFuture": {
+    "sha256_antes": "3f8170dc4d30207899bfcbe92485271844176f0e8fd08dab1735c6f3cd0b6750",
+    "sha256_despues": "3f8170dc4d30207899bfcbe92485271844176f0e8fd08dab1735c6f3cd0b6750",
+    "identico": true
+  },
+  "funcion_prevision": {
+    "sha256_antes": "5d87af3b8ae487e5bf262d00151a811d4990902f8bbec0cc25ef0eaacfbacf7a",
+    "sha256_despues": "5d87af3b8ae487e5bf262d00151a811d4990902f8bbec0cc25ef0eaacfbacf7a",
+    "identico": true
+  },
+  "funcion_updatePrevision": {
+    "sha256_antes": "dd21fd379cd93d2bfe74fa6770bf1d8d038eb590c4eda479d3696773fe311c5f",
+    "sha256_despues": "dd21fd379cd93d2bfe74fa6770bf1d8d038eb590c4eda479d3696773fe311c5f",
+    "identico": true
+  },
+  "analysis/prevision.py": {
+    "sha256_antes": "4765643c6b00c1f58acea72f861fc091048671c126100abcd64d439fc636e6a8",
+    "sha256_despues": "4765643c6b00c1f58acea72f861fc091048671c126100abcd64d439fc636e6a8",
+    "identico": true
+  },
+  "dist/prevision.json": {
+    "sha256_antes": "589f3f6b4ebc9d43642faf813f7b1ba33908051843dbbd830210bf3c4e194b7b",
+    "sha256_despues": "589f3f6b4ebc9d43642faf813f7b1ba33908051843dbbd830210bf3c4e194b7b",
+    "identico": true
+  },
+  "analysis/analisis.py": {
+    "sha256_antes": "9ed653f9a2620068234de5d88f9036aac3c324bbf50caf140436521cac6a80e4",
+    "sha256_despues": "9ed653f9a2620068234de5d88f9036aac3c324bbf50caf140436521cac6a80e4",
+    "identico": true
+  }
+}
