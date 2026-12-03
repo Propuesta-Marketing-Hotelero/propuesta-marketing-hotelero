@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://propuesta-marketing-hotelero.github.io/propuesta-marketing-hotelero/sitemap.xml

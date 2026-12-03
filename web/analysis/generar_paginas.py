@@ -16,8 +16,29 @@ for title,t in [('Explorar segmentación','segmentos'),('Probar recomendaciones'
  solutions=solutions.replace('href="dashboard.html">'+title,'href="dashboard.html?tab='+t+'">'+title)
 header='''<header><a class="logo" href="index.html">Hotel Intelligence</a><nav aria-label="Navegación principal"><a href="servicios.html">Servicios</a><a href="dashboard.html">Análisis</a><a href="clientes.html">Clientes</a><a href="campanas.html">Campañas</a><a href="presentacion.html">Presentación</a></nav><a class="outline" href="servicios.html#solicitud">Solicitar demo ↗</a></header>'''
 footer='''<footer><a class="logo" href="index.html">Hotel Intelligence</a><p>Proyecto académico · Datos sintéticos · Sin servicios comerciales activos</p><a href="dashboard.html#metodo">Método y código ↗</a></footer>'''
+# Publicación (GitHub Pages) y SEO
+SITE='https://propuesta-marketing-hotelero.github.io/propuesta-marketing-hotelero/'
+KEYWORDS='marketing hotelero, marketing hotelero basado en datos, análisis de reservas de hotel, segmentación de clientes hotel, predicción de demanda hotelera, previsión de ocupación, recomendación de servicios hoteleros, campañas de marketing hotel, recuperación de cancelaciones, CRM hotelero, data science turismo, Python machine learning hoteles'
+DESCRIPTIONS={
+ 'index.html':'Hotel Intelligence: prototipo de marketing hotelero basado en datos. Segmentación de clientes, recomendación de servicios y predicción de demanda a partir de 30.000 reservas.',
+ 'dashboard.html':'Laboratorio de análisis hotelero: indicadores de reservas, segmentos de clientes, recomendaciones y previsión de demanda con modelos en Python.',
+ 'clientes.html':'Ficha de cliente hotelero: historial de reservas y estancias, valor del huésped y propuestas personalizadas de servicios.',
+ 'campanas.html':'Simulador de campañas de marketing hotelero: elige audiencia, presupuesto y oferta y estima resultados con supuestos explicables.',
+ 'recuperacion.html':'Recuperación de cancelaciones en hoteles: identifica huéspedes que cancelaron y prepara propuestas de nueva estancia.',
+ 'servicios.html':'Servicios de consultoría de marketing hotelero: diagnóstico de datos, conocimiento del cliente, previsión de demanda y campañas.',
+ 'presentacion.html':'Presentación guiada del proyecto Hotel Intelligence: del dato de reserva a la decisión de marketing hotelero.',
+}
+def seo_head(file,title):
+ url=SITE+('' if file=='index.html' else file)
+ desc=DESCRIPTIONS.get(file,'Marketing hotelero basado en datos: análisis, clientes y campañas explicables.')
+ full=title+' · Hotel Intelligence'
+ return ('<title>'+full+'</title><meta name="description" content="'+desc+'"><meta name="keywords" content="'+KEYWORDS+'">'
+  '<meta name="author" content="Agustín Dario Casebonne, Ángela López Dorta, Pablo Mendoza Rodríguez"><meta name="robots" content="index,follow">'
+  '<link rel="canonical" href="'+url+'"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Hotel Intelligence">'
+  '<meta property="og:title" content="'+full+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta name="twitter:card" content="summary">'
+  '<meta name="theme-color" content="#203f36"><script src="analytics.js" defer></script>')
 def write(file,title,body,scripts='',page=''):
- (d/file).write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Hotel Intelligence</title><meta name="description" content="Marketing hotelero basado en datos: análisis, clientes y campañas explicables."><link rel="stylesheet" href="style.css"></head><body data-page="'+page+'">'+header+'<main>'+body+'</main>'+footer+'<div id="tooltip"></div><script src="common.js"></script><script src="guest-labels.js"></script>'+scripts+'</body></html>',encoding='utf-8',newline='\n')
+ (d/file).write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+seo_head(file,title)+'<link rel="stylesheet" href="style.css"></head><body data-page="'+page+'">'+header+'<main>'+body+'</main>'+footer+'<div id="tooltip"></div><script src="common.js"></script><script src="guest-labels.js"></script>'+scripts+'</body></html>',encoding='utf-8',newline='\n')
 def intro(num,title,desc):
  return '<section class="page-intro"><div class="eyebrow">'+num+'</div><h1>'+title+'</h1><p>'+desc+'</p></section>'
 def app(title,desc,body):return '<section class="workspace"><div class="workspace-head"><h2>'+title+'</h2><p>'+desc+'</p></div>'+body+'</section>'
