@@ -28,6 +28,8 @@ DESCRIPTIONS={
  'servicios.html':'Servicios de consultoría de marketing hotelero: diagnóstico de datos, conocimiento del cliente, previsión de demanda y campañas.',
  'presentacion.html':'Presentación guiada del proyecto Hotel Intelligence: del dato de reserva a la decisión de marketing hotelero.',
 }
+import hashlib
+ANALYTICS_V=hashlib.md5((d/'analytics.js').read_bytes()).hexdigest()[:8] if (d/'analytics.js').exists() else '1'
 def seo_head(file,title):
  url=SITE+('' if file=='index.html' else file)
  desc=DESCRIPTIONS.get(file,'Marketing hotelero basado en datos: análisis, clientes y campañas explicables.')
@@ -36,7 +38,7 @@ def seo_head(file,title):
   '<meta name="author" content="Agustín Dario Casebonne, Ángela López Dorta, Pablo Mendoza Rodríguez"><meta name="robots" content="index,follow">'
   '<link rel="canonical" href="'+url+'"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Hotel Intelligence">'
   '<meta property="og:title" content="'+full+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+url+'"><meta name="twitter:card" content="summary">'
-  '<meta name="theme-color" content="#203f36"><script src="analytics.js" defer></script>')
+  '<meta name="theme-color" content="#203f36"><script src="analytics.js?v='+ANALYTICS_V+'" defer></script>')
 def write(file,title,body,scripts='',page=''):
  (d/file).write_text('<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+seo_head(file,title)+'<link rel="stylesheet" href="style.css"></head><body data-page="'+page+'">'+header+'<main>'+body+'</main>'+footer+'<div id="tooltip"></div><script src="common.js"></script><script src="guest-labels.js"></script>'+scripts+'</body></html>',encoding='utf-8',newline='\n')
 def intro(num,title,desc):
