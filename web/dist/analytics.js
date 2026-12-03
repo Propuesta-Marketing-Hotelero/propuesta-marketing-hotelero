@@ -1,7 +1,7 @@
 // Google Analytics 4 con consentimiento previo (RGPD / LSSI).
 // 1. Crea una propiedad en https://analytics.google.com (Admin > Flujos de datos > Web).
 // 2. Pega aquí tu ID de medición (empieza por "G-"). Si está vacío, no se carga nada.
-const GA_MEASUREMENT_ID = '';
+const GA_MEASUREMENT_ID = 'G-P2Q6QBHM9W';
 
 (function () {
   if (!GA_MEASUREMENT_ID || !/^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID)) return;
