@@ -84,7 +84,6 @@ Los patrones de una base sintética dependen de cómo se generó. Los modelos no
 - `clientes.html`: historial completo, gasto de estancias, nivel actual y exportación; acepta un parámetro de nombre para abrir una ficha concreta.
 - `campanas.html`: audiencia por grupo/hotel/servicio, presupuesto y economía de una campaña hipotética.
 - `recuperacion.html`: candidatos sin regreso posterior a la última cancelación estimada, filtros y borrador descargable.
-- `presentacion.html`: ocho pasos con notas de exposición, navegación por teclado y enlaces a herramientas. Acepta `?paso=1` y recuerda el paso durante la sesión del navegador.
 
 Para regenerar todo tras cambiar la base, ejecutar desde la raíz:
 
@@ -160,7 +159,7 @@ Para actualizar únicamente estos perfiles:
 python analysis/segmentacion_marketing.py
 ```
 
-`analisis.py` y `segmentacion.py` también regeneran estos perfiles. Los datos están incluidos en results.json; además se exportan perfiles_marketing_clientes.csv y perfiles_marketing_resumen.json. La página Presentación incluye un paso comercial coherente con estas vistas.
+`analisis.py` y `segmentacion.py` también regeneran estos perfiles. Los datos están incluidos en results.json; además se exportan perfiles_marketing_clientes.csv y perfiles_marketing_resumen.json.
 
 
 ## Revisión de experiencia de uso (4 de noviembre de 2026)
@@ -169,5 +168,66 @@ python analysis/segmentacion_marketing.py
 - Campañas utiliza las divisiones comerciales de la segmentación y permite elegir edad, tipo de viaje, recurrencia o gasto. El orden por nombre no equivale a un ranking de compra.
 - Recuperación utiliza nombres y una fecha de corte explícita (2026-11-04), excluyendo huéspedes con regreso posterior a su cancelación estimada. No muestra reservas como ingresos perdidos garantizados.
 - Las descargas de uso comercial identifican por nombres/contexto, no por códigos de cliente. La base original y las relaciones internas conservan sus claves para poder unir los registros.
-- La presentación explica la diferencia entre escenarios simulados y fichas con historial.
 - Demanda y Previsión mantienen el código y los datos previos: esta revisión no los recalcula ni cambia sus gráficos, métricas o controles.
+
+
+## Diseño inmersivo (diciembre de 2026)
+
+La portada incorpora un hotel construido con HTML y CSS en tres dimensiones, movimiento ligado al scroll y un recorrido visual por segmentación, recomendaciones y demanda. El desplazamiento es nativo: no se captura la rueda ni se fuerza el avance entre pantallas.
+
+Servicios, Clientes, Campañas y Recuperación comparten la nueva navegación y la identidad visual. El laboratorio conserva el contenido de su bloque principal, style.css, su lógica y sus datos originales. Su cabecera y pie comparten la navegación del resto de páginas, con Inicio y un enlace visible para volver a la portada. No se recalculan modelos.
+
+- `analysis/portada_inmersiva.html`: contenido de la nueva portada.
+- `dist/immersive.css`: estilos y perspectivas 3D.
+- `dist/immersive.js`: animación al hacer scroll, revelado progresivo y menú móvil.
+- `analysis/generar_paginas.py`: regenera las páginas conservando el diseño nuevo.
+
+El diseño no requiere librerías, paquetes JavaScript, fuentes externas ni modelos 3D descargados. Los gráficos conceptuales de la portada están identificados como ilustraciones; los resultados calculados se consultan en el laboratorio.
+
+Se respeta la preferencia del dispositivo de reducir movimiento. En ese caso se muestran los tres bloques sin animación ni sección fijada. En pantallas móviles de poca altura también se utiliza esa disposición. Sin JavaScript se conserva el contenido y la navegación.
+
+Para ver la web basta con ejecutar desde la raíz del repositorio:
+
+```bash
+python -m http.server 8000 --directory web/dist
+```
+
+Abrir http://localhost:8000. No hace falta crear un entorno ni instalar dependencias para visualizarla.
+
+Para regenerar solo el HTML (sin entrenar ni cambiar los datos):
+
+```bash
+python web/analysis/generar_paginas.py
+```
+
+Para actualizar el ZIP descargable del laboratorio después de editar archivos:
+
+```bash
+python web/analysis/empaquetar.py
+```
+
+
+### Navegación y demostración completa
+
+Todas las páginas incluyen Inicio en el menú. Servicios, Análisis, Clientes, Campañas y Recuperación incorporan también Volver al inicio. El logotipo conduce a la portada.
+
+La demostración HTML autónoma incluye las seis páginas, sus datos y las descargas. Permite navegar sin salir a la web publicada, sin instalar dependencias y sin activar herramientas de seguimiento. Para regenerarla:
+
+```bash
+python web/analysis/generar_demo_completa.py Hotel_Intelligence_Web_Completa.html
+```
+
+La versión de producción continúa siendo multipágina en web/dist, con las integraciones de analítica existentes.
+
+
+## Animaciones de las páginas interiores
+
+Servicios, Clientes, Campañas, Recuperación y el laboratorio cargan `interior-motion.css` e `interior-motion.js`. La portada conserva sus efectos originales.
+
+Los títulos y las tarjetas aparecen de forma progresiva. Los bloques informativos sin controles tienen una inclinación ligera al pasar el ratón; los formularios y las tablas mantienen su posición. Los botones, campos y filas tienen respuestas visuales discretas.
+
+Los efectos no cambian valores, no añaden clics ni sustituyen los eventos de los controles. Al escribir, cambiar un filtro o mover un slider, se cancelan las animaciones de entrada y no se inician nuevas sobre esos cambios inmediatos.
+
+En Demanda y Previsión no se animan los paneles ni se añaden efectos sobre sus gráficos. Se conservan sus datos, motores, CSS original y contenido HTML del laboratorio. La preferencia del dispositivo de reducir movimiento desactiva los efectos nuevos. Sin JavaScript, el contenido permanece visible.
+
+El generador incorpora una versión de caché calculada a partir de ambos archivos de animación. Al editarlos y regenerar las páginas, el navegador solicita su versión nueva.

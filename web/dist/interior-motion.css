@@ -1,0 +1,78 @@
+/* Movimiento sutil en las páginas interiores. Los paneles de Demanda y Previsión quedan excluidos. */
+.hi-interior-animations .page-intro { position:relative; isolation:isolate; }
+.hi-interior-animations .page-intro::before {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  right:8%; top:8%; width:min(28vw,300px); height:180px;
+  border-radius:50%; opacity:.38;
+  background:radial-gradient(ellipse,#d5e5c7,transparent 70%);
+}
+.hi-interior-live .page-intro::before { animation:hi-interior-light 1.4s ease-out both; }
+@keyframes hi-interior-light {
+  from { opacity:0; transform:translate3d(35px,8px,0) scale(.8); }
+  to { opacity:.38; transform:translate3d(0,0,0) scale(1); }
+}
+.hi-interior-animations .workspace .panel,
+.hi-interior-animations .workspace .kpi,
+.hi-interior-animations .hi-animated-zone .panel,
+.hi-interior-animations .hi-animated-zone .kpi,
+.hi-interior-animations .hi-animated-zone .reco-offer,
+.hi-interior-animations .hi-animated-zone .market-card {
+  transition:border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
+}
+.hi-interior-animations .hi-depth-surface {
+  transform-origin:50% 50%;
+  transition:transform .35s cubic-bezier(.2,.7,.25,1),box-shadow .3s ease,border-color .25s ease;
+}
+@media(hover:hover) and (pointer:fine) {
+  .hi-interior-live .workspace .panel:hover,
+  .hi-interior-live .hi-animated-zone .panel:hover,
+  .hi-interior-live .hi-animated-zone .reco-offer:hover,
+  .hi-interior-live .hi-animated-zone .market-card:hover {
+    border-color:#b6cba8; box-shadow:0 12px 30px #254a3c0b;
+  }
+  .hi-interior-live .hi-depth-surface:hover {
+    transform:perspective(1100px) rotateX(1deg) rotateY(-1deg) translateY(-3px);
+    box-shadow:0 15px 32px #254a3c12;
+  }
+  .hi-interior-live .workspace .kpi:hover,
+  .hi-interior-live .hi-animated-zone .kpi:hover {
+    border-color:#a9c29b; box-shadow:0 8px 24px #254a3c0c;
+  }
+}
+.hi-interior-animations :is(.workspace,#solicitud,.hi-animated-zone) :is(.button,.outline) {
+  transition:background-color .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.hi-interior-animations :is(.workspace,#solicitud,.hi-animated-zone) :is(.button,.outline):hover {
+  box-shadow:0 5px 16px #254a3c18;
+}
+.hi-interior-animations :is(.workspace,#solicitud,.hi-animated-zone) :is(input:not([type="range"]),textarea,select) {
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.hi-interior-animations :is(.workspace,#solicitud,.hi-animated-zone) :is(input:not([type="range"]),textarea,select):focus {
+  border-color:#8eae7a; box-shadow:0 0 0 3px #8eae7a18;
+}
+.hi-interior-animations .workspace tbody tr {
+  transition:background-color .16s ease;
+}
+.hi-interior-animations .workspace tbody tr:hover { background:#e9efdf66; }
+.hi-interior-animations .hi-animated-zone .reco-examples button,
+.hi-interior-animations .hi-animated-zone .market-tabs button {
+  transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.hi-interior-animations .hi-animated-zone .reco-examples button:hover,
+.hi-interior-animations .hi-animated-zone .market-tabs button:hover {
+  border-color:#9bb68a; box-shadow:0 4px 14px #254a3c0d;
+}
+.hi-interior-animations .hi-returnbar>a {
+  transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.hi-interior-animations .hi-returnbar>a:hover { box-shadow:0 4px 14px #254a3c0c; }
+@media(prefers-reduced-motion:reduce) {
+  .hi-interior-animations .page-intro::before { animation:none; }
+  .hi-interior-animations .hi-depth-surface { transform:none!important; }
+  .hi-interior-animations :is(.workspace,#solicitud,.hi-animated-zone,.hi-returnbar) * { transition:none!important; }
+}
+@media print {
+  .hi-interior-animations .page-intro::before { display:none; }
+  .hi-interior-animations .hi-depth-surface { transform:none!important; box-shadow:none!important; }
+}
